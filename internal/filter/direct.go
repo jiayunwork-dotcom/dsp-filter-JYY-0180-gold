@@ -39,9 +39,6 @@ func (f *DirectFormI) Step(input float64) float64 {
 }
 
 func (f *DirectFormI) Process(inputs []float64) []float64 {
-	if len(f.B) == 0 {
-		return nil
-	}
 	out := make([]float64, len(inputs))
 	for i, x := range inputs {
 		out[i] = f.Step(x)

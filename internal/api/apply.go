@@ -54,7 +54,7 @@ func (s *Server) handleApply(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusUnprocessableEntity, "bad_signal", "signal must be step, impulse or sine")
 		return
 	}
-	f := filter.New(nil, req.A)
+	f := filter.New(req.B, req.A)
 	out := f.Process(sig)
 	writeJSON(w, http.StatusOK, applyResponse{Signal: sig, Output: out})
 }
